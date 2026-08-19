@@ -1,5 +1,7 @@
 import model.GameMatch;
 import parser.QuakeLogParser;
+import model.PlayerScore;
+import service.GameStatistics;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -26,6 +28,22 @@ public class Main {
                 System.out.println(match);
                 System.out.println("----------------------------------------");
             }
+
+            //calcula e imprime ranking geral
+            List<PlayerScore> ranking = GameStatistics.calculateGlobalRanking(matches);
+
+            System.out.println("\n========================================");
+            System.out.println("       RANKING GERAL DE JOGADORES       ");
+            System.out.println("========================================");
+
+            int posicao = 1;
+            for (PlayerScore score : ranking) {
+                System.out.printf("%2dº Lugar: %-20s | %d kills%n",
+                        posicao++,
+                        score.playerName(),
+                        score.totalKills());
+            }
+            System.out.println("========================================\n");
 
             System.out.printf("%nTotal de partidas encontradas: %d%n", matches.size());
 
