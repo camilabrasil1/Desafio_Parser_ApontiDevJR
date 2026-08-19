@@ -16,14 +16,6 @@ public class GameMatch {
         this.killsByMeans = new HashMap<>();
     }
 
-
-    public void GameMatch(int id){
-        if (player != null && !player.isBlank() && !"<world>".equalsIgnoreCase(player)) {
-            players.add(player);
-            kills.putIfAbsent(player, 0);
-        }
-    }
-
     public void addPlayer(String player) {
         if (player != null && !player.isBlank() && !"<world>".equalsIgnoreCase(player)) {
             this.players.add(player);
@@ -61,7 +53,7 @@ public class GameMatch {
     @Override
     public  String toString(){
         return "game_" + id + ": {\n" +
-                "total_kills:" + ",\n" +
+                "total_kills: " + totalKills + ",\n" +
                 "players: " + players + ",\n" +
                 "kills: " + kills + ",\n" +
                 "kills_by_means: " + killsByMeans +", \n" +
