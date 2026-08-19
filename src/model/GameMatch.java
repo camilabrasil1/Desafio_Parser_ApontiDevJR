@@ -16,10 +16,18 @@ public class GameMatch {
         this.killsByMeans = new HashMap<>();
     }
 
+
     public void GameMatch(int id){
         if (player != null && !player.isBlank() && !"<world>".equalsIgnoreCase(player)) {
             players.add(player);
             kills.putIfAbsent(player, 0);
+        }
+    }
+
+    public void addPlayer(String player) {
+        if (player != null && !player.isBlank() && !"<world>".equalsIgnoreCase(player)) {
+            this.players.add(player);
+            this.kills.putIfAbsent(player, 0);
         }
     }
 
