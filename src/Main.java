@@ -1,13 +1,38 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+import model.GameMatch;
+import parser.QuakeLogParser;
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args){
+        Path logFilePath = Paths.get("games.log");
+        QuakeLogParser parser = new QuakeLogParser();
+
+        try {
+
+            //Processa e recebe lista de partidas
+            List<GameMatch> matches = parser.parse(logFilePath);
+
+            System.out.println("========================================");
+            System.out.println("      RELATÓRIO DE PARTIDAS DO QUAKE    ");
+            System.out.println("========================================\n");
+
+            for (GameMatch match: matches) {
+                System.out.println(match);
+                System.out.println("----------------------------------------");
+
+                System.out.println(match);
+                System.out.println("----------------------------------------");
+            }
+
+            System.out.printf("%nTotal de partidas encontradas: %d%n", matches.size());
+
+            }catch (Exception e) {
+            System.err.println("Erro ao processar o log: " + e.getMessage());
+            e.printStackTrace();
+
+        }
     }
 }
