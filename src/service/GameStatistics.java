@@ -1,5 +1,6 @@
 package service;
 import model.GameMatch;
+import model.MeansOfDeathReport;
 import model.PlayerScore;
 
 import java.util.*;
@@ -21,5 +22,23 @@ public class GameStatistics {
 
         Collections.sort(ranking);
         return ranking;
+    }
+
+    public static List<MeansOfDeathReport> calculateGlobalMeansOfDeath(List<GameMatch> matches){
+        Map<String, Integer> accumulatedMeans = new HashMap<>();
+
+        for (GameMatch match : matches) {
+            match.getKillsByMeans().forEach((means, count) ->
+                    accumulatedMeans.merge(means, count, Integer::sum)
+            );
+        }
+
+        List<MeansOfDeathReport> report = new ArrayList<>();
+        for (Map.Entry<String, Integer> entry : accumulatedMeans.entrySet()){
+            report.add(new MeansOfDeathReport(entry.getKey(), entry.getValue()));
+        }
+
+        Collections.sort(report);
+        return report;
     }
 }

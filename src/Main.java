@@ -1,4 +1,5 @@
 import model.GameMatch;
+import model.MeansOfDeathReport;
 import parser.QuakeLogParser;
 import model.PlayerScore;
 import service.GameStatistics;
@@ -45,6 +46,16 @@ public class Main {
             }
             System.out.println("========================================\n");
 
+            List<MeansOfDeathReport> deathCauses = GameStatistics.calculateGlobalMeansOfDeath(matches);
+
+            System.out.println("========================================");
+            System.out.println("      CAUSAS DE MORTE ACUMULADAS        ");
+            System.out.println("========================================");
+
+            for (MeansOfDeathReport item : deathCauses) {
+                System.out.printf("• %-25s : %d mortes%n", item.means(), item.count());
+            }
+            System.out.println("========================================\n");
             System.out.printf("%nTotal de partidas encontradas: %d%n", matches.size());
 
             }catch (Exception e) {
