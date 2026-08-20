@@ -59,6 +59,43 @@ public class GameMatch {
                 "kills_by_means: " + killsByMeans +", \n" +
                 "}";
     }
+
+
+public String toJson() {
+    //Formata a lista de players
+    StringBuilder playersJson = new StringBuilder("[");
+    int pCount = 0;
+    for (String player : players) {
+        playersJson.append("\"").append(player).append("\"");
+        if (++pCount < players.size()) playersJson.append(", ");
+    }
+    playersJson.append("]");
+
+    //Formata o mapa de kills
+    StringBuilder killsJson = new StringBuilder("{");
+    int kCount = 0;
+    for (Map.Entry<String, Integer> entry : kills.entrySet()) {
+        killsJson.append("\"").append(entry.getKey()).append("\": ").append(entry.getValue());
+        if (++kCount < kills.size()) killsJson.append(", ");
+    }
+    killsJson.append("}");
+
+    StringBuilder meansJson = new StringBuilder("{");
+    int mCount = 0;
+    for (Map.Entry<String, Integer> entry : killsByMeans.entrySet()) {
+        meansJson.append("\"").append(entry.getKey()).append("\": ").append(entry.getValue());
+        if (++mCount < killsByMeans.size()) meansJson.append(", ");
+    }
+    meansJson.append("}");
+
+    return String.format("{\n" +
+            "    \"total_kills\": %d,\n" +
+            "    \"players\": %s,\n" +
+            "    \"kills\": %s,\n" +
+            "    \"kills_by_means\": %s\n" +
+            "  }", totalKills, playersJson, killsJson, meansJson);
 }
+}
+
 
 

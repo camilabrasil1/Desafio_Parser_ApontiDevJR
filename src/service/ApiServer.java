@@ -55,8 +55,8 @@ public class ApiServer {
         int count = 0;
 
         for (Map.Entry<Integer, GameMatch> entry : allGames.entrySet()){
-            json.append(String.format("  \"game_%d\": %s", entry.getKey(), entry.getValue().toString()));
-        if(++count < allGames.size()) json.append(";");
+            json.append(String.format("  \"game_%d\": %s", entry.getKey(), entry.getValue().toJson()));
+            if(++count < allGames.size()) json.append(",");
         json.append("\n");
         }
         json.append("}");
@@ -67,16 +67,14 @@ public class ApiServer {
             int gameId = Integer.parseInt(idParam);
 
             repository.findById(gameId).ifPresentOrElse(
-                    match -> sendSuccess(exchange, String.format("{\n  \"game_%d\": %s\n}", gameId, match)),
-                    () -> sendError(exchange, 404, String.format("{\"error\": " +
-                            "\"Partida com ID %d nao encontrada\"}", gameId))
+                    match -> sendSuccess(exchange, String.format("{\n  \"game_%d\": %s\n}", gameId, match.toJson())),
+                    () -> sendError(exchange, 404, String.format("{\"error\": \"Partida com ID %d nao encontrada\"}", gameId))
             );
 
         } catch (NumberFormatException e) {
             sendResponse(exchange, 400, "{\"error\": \"ID invalido. Informe um numero inteiro.\"}");
         }
     }
-
     private void sendSuccess(HttpExchange exchange, String json) {
         try {
             sendResponse(exchange, 200, json);
