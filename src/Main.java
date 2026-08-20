@@ -2,6 +2,8 @@ import model.GameMatch;
 import model.MeansOfDeathReport;
 import parser.QuakeLogParser;
 import model.PlayerScore;
+import repository.GameRepository;
+import service.ApiServer;
 import service.GameStatistics;
 
 import java.nio.file.Path;
@@ -23,9 +25,6 @@ public class Main {
             System.out.println("========================================\n");
 
             for (GameMatch match: matches) {
-                System.out.println(match);
-                System.out.println("----------------------------------------");
-
                 System.out.println(match);
                 System.out.println("----------------------------------------");
             }
@@ -58,6 +57,16 @@ public class Main {
             System.out.println("========================================\n");
             System.out.printf("%nTotal de partidas encontradas: %d%n", matches.size());
 
+            //Iniciando API
+            GameRepository repository = new GameRepository();
+            repository.saveAll(matches);
+
+            ApiServer server = new ApiServer(repository);
+            server.start(8080);
+
+            // Mantém a aplicação ativa aguardando requisições HTTP
+            System.out.println("Servidor ativo. Pressione ENTER no console para encerrar...");
+            System.in.read();
             }catch (Exception e) {
             System.err.println("Erro ao processar o log: " + e.getMessage());
             e.printStackTrace();
